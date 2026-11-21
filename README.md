@@ -1,6 +1,6 @@
 # JP Alzate — Personal Portfolio
 
-A minimalist, editorial-style developer portfolio built with Next.js, TypeScript, Tailwind CSS, Lucide React, and Framer Motion.
+Single-page developer portfolio built with Next.js 16 (App Router), TypeScript, Tailwind CSS 4, Lucide, and react-icons.
 
 ## Getting started
 
@@ -11,39 +11,37 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Production checks:
+## Scripts
 
 ```bash
-npm run lint
-npm run build
-npm run start
+npm run dev     # dev server
+npm run lint    # ESLint
+npm run build   # production build
+npm run start   # serve the production build
 ```
 
-## Before publishing
+## Environment
 
-A few places intentionally contain placeholders so no contact details or links are invented:
-
-- `data/site.ts` — email address and social profile URLs for site contact information.
-- `data/projects.ts` — project links and case study copy. Update `links.github` / `links.live` when repositories or deployments are public.
-- `components/ProfilePortrait.tsx` — replace the illustrated profile placeholder with a professional photograph. The about section has a fixed portrait frame ready for the final image.
-- `components/ProjectVisual.tsx` — replace the illustrative interface previews with real screenshots when available. The case study pages use the same component, so updating it updates both the cards and detail pages.
-
-Social links in the contact section use the profile URLs configured in `data/site.ts`.
-
-## Routes
-
-- `/` — single-page portfolio (home, about, projects, skills, education, contact)
-- `/projects/amg-dental`
-- `/projects/ideal`
-- `/projects/event-management`
+Set `NEXT_PUBLIC_SITE_URL` to the production origin (for example
+`https://your-domain.com`) so canonical URLs, Open Graph metadata, and
+`sitemap.xml` resolve correctly. Defaults to `http://localhost:3000` when unset.
 
 ## Structure
 
-- `app/` — App Router pages, metadata, global styles
-- `components/` — reusable sections and UI pieces
-- `data/` — site details and project case study content
-- `lib/` — shared styles
+- `app/layout.tsx` — metadata, fonts, intro overlay, skip link
+- `app/page.tsx` — section composition
+- `app/globals.css` — theme tokens, Tailwind layers, animations
+- `components/` — Hero, About, Skills, Projects, Achievements, Contact, nav, reveal/tilt effects
+- `data/` — site info, projects, skills, achievements
+- `public/` — optimized WebP images, favicons, resume
 
-## Deploy
+## Routes
 
-The project is ready for Vercel. Import the repository, keep the default Next.js build settings, and deploy.
+- `/` — the portfolio (sections: `#home`, `#about`, `#skills`, `#projects`, `#achievements`, `#contact`)
+- 404 — `app/not-found.tsx`
+
+## Assets
+
+Source art is stored as WebP and sized for its rendered slot. `og.webp` drives
+social previews. When adding images, keep the same convention (kebab-case,
+WebP, roughly 2× the rendered size) and reference them through `next/image`.

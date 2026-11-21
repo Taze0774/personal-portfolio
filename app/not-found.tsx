@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <section className="page-container flex min-h-[60vh] flex-col justify-center py-24">
-      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
+      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent-text">
         404
       </p>
       <h1 className="mt-4 font-heading text-4xl font-extrabold tracking-tight text-fg sm:text-5xl">

@@ -20,9 +20,13 @@ const oswald = Oswald({
 const siteDescription =
   "Personal developer portfolio of Julian Paul Alzate – Fourth-year BS Information Technology student at STI College Fairview specializing in software development, web systems, and databases.";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Julian Paul Alzate | Developer Portfolio",
   description: siteDescription,
+  alternates: { canonical: "/" },
   authors: [{ name: "Julian Paul Alzate" }],
   creator: "Julian Paul Alzate",
   keywords: [
@@ -38,14 +42,29 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_PH",
+    url: "/",
     siteName: "Julian Paul Alzate Portfolio",
     title: "Julian Paul Alzate | Developer Portfolio",
     description: siteDescription,
+    images: [
+      {
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Julian Paul Alzate – Developer Portfolio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Julian Paul Alzate | Developer Portfolio",
+    description: siteDescription,
+    images: ["/og.jpg"],
   },
   icons: {
-    icon: [{ url: "/favicon.png", type: "image/png" }],
-    shortcut: "/favicon.png",
-    apple: "/favicon.png",
+    icon: [{ url: "/favicon-32.png", type: "image/png", sizes: "32x32" }],
+    shortcut: "/favicon-32.png",
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
   },
 };
 
@@ -63,18 +82,29 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${barlow.variable} ${oswald.variable} scroll-smooth`}
+      className={`${barlow.variable} ${oswald.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-dvh bg-canvas text-fg font-sans antialiased">
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try{if(sessionStorage.getItem("intro-seen")==="1"){document.documentElement.dataset.intro="seen"}}catch(e){}',
+              'try{if(sessionStorage.getItem("intro-seen")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.intro="seen"}}catch(e){}',
           }}
         />
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <Intro />
-        <main id="main-content">{children}</main>
+        <main id="main-content" tabIndex={-1}>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[110] focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          >
+            Skip to content
+          </a>
+          {children}
+        </main>
       </body>
     </html>
   );

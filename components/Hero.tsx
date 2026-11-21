@@ -5,21 +5,9 @@ import {
   Download,
   Mouse,
 } from "lucide-react";
-import {
-  FacebookIcon,
-  GitHubIcon,
-  InstagramIcon,
-  LinkedInIcon,
-} from "@/components/BrandIcons";
+import SocialLinks from "@/components/SocialLinks";
 import Tilt from "@/components/Tilt";
 import { site } from "@/data/site";
-
-const socials = [
-  { label: "Instagram", href: site.socials.instagram, Icon: InstagramIcon },
-  { label: "Facebook", href: site.socials.facebook, Icon: FacebookIcon },
-  { label: "GitHub", href: site.socials.github, Icon: GitHubIcon },
-  { label: "LinkedIn", href: site.socials.linkedin, Icon: LinkedInIcon },
-];
 
 export default function Hero() {
   return (
@@ -29,11 +17,10 @@ export default function Hero() {
     >
       {/* Background banner */}
       <Image
-        src="/new-banner.png"
+        src="/hero-banner.webp"
         alt=""
         aria-hidden="true"
         fill
-        priority
         sizes="100vw"
         className="object-cover object-center"
       />
@@ -52,7 +39,7 @@ export default function Hero() {
             />
             <div className="relative aspect-[9/16] w-full overflow-hidden rounded-3xl border border-line ring-1 ring-accent/40 transition-shadow hover:shadow-[0_0_45px_rgba(225,29,72,0.35)]">
               <Image
-                src="/player-card.png"
+                src="/player-card.webp"
                 alt="Portrait of Julian Paul Alzate"
                 fill
                 priority
@@ -65,7 +52,7 @@ export default function Hero() {
 
         {/* Name, bio, actions, socials */}
         <div className="text-center md:text-left">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent-text">
             {site.role}
           </p>
 
@@ -111,21 +98,7 @@ export default function Hero() {
             )}
           </div>
 
-          <div className="mt-8 flex items-center justify-center gap-3 md:justify-start">
-            {socials.map(({ label, href, Icon }) => (
-              <a
-                key={label}
-                aria-label={label}
-                title={label}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                className="flex size-[54px] items-center justify-center rounded-md border border-line bg-surface text-muted transition-all duration-200 motion-safe:hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent hover:shadow-[0_0_20px_rgba(225,29,72,0.25)]"
-              >
-                <Icon className="size-5" />
-              </a>
-            ))}
-          </div>
+          <SocialLinks className="mt-8 md:justify-start" />
         </div>
       </div>
 

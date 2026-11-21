@@ -77,7 +77,7 @@ export default function Skills() {
       <div className="page-container max-w-6xl">
         {/* Section Header */}
         <Reveal className="mb-14 md:mb-16">
-          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-accent">
+          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-accent-text">
             <span aria-hidden="true" className="h-px w-8 bg-accent/60" />
             Technical Skills
           </p>

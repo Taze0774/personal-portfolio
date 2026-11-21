@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 type TiltProps = {
   children: React.ReactNode;
@@ -20,7 +20,10 @@ export default function Tilt({
 }: TiltProps) {
   const ref = useRef<HTMLDivElement>(null);
   const frame = useRef<number | null>(null);
-  const [transform, setTransform] = useState(REST_TRANSFORM);
+
+  const apply = (value: string) => {
+    if (ref.current) ref.current.style.transform = value;
+  };
 
   const handleMove = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "touch") return;
@@ -35,7 +38,7 @@ export default function Tilt({
 
     if (frame.current !== null) cancelAnimationFrame(frame.current);
     frame.current = requestAnimationFrame(() => {
-      setTransform(
+      apply(
         `perspective(900px) rotateX(${(-y * maxTilt).toFixed(2)}deg) rotateY(${(x * maxTilt).toFixed(2)}deg) scale(${scale})`
       );
     });
@@ -46,7 +49,7 @@ export default function Tilt({
       cancelAnimationFrame(frame.current);
       frame.current = null;
     }
-    setTransform(REST_TRANSFORM);
+    apply(REST_TRANSFORM);
   }, []);
 
   useEffect(() => {
@@ -61,7 +64,7 @@ export default function Tilt({
       onPointerMove={handleMove}
       onPointerLeave={reset}
       onBlur={reset}
-      style={{ transform, transformStyle: "preserve-3d" }}
+      style={{ transform: REST_TRANSFORM, transformStyle: "preserve-3d" }}
       className={`transition-transform duration-200 ease-out will-change-transform motion-reduce:transition-none ${className ?? ""}`}
     >
       {children}

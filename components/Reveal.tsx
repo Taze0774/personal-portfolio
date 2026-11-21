@@ -49,6 +49,7 @@ export default function Reveal({
   return (
     <div
       ref={ref}
+      data-reveal
       style={{ transitionDelay: shown ? `${delay}ms` : undefined }}
       className={`transition-all duration-700 ease-out motion-reduce:transition-none ${
         shown

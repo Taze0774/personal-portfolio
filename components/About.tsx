@@ -7,7 +7,7 @@ export default function About() {
     <section id="about" className="border-t border-line py-20 md:py-28">
       <div className="page-container max-w-6xl">
         <Reveal className="mb-14 md:mb-16">
-          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-accent">
+          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-accent-text">
             <span aria-hidden="true" className="h-px w-8 bg-accent/60" />
             About Me
           </p>
@@ -29,7 +29,7 @@ export default function About() {
               />
               <div className="relative aspect-[3.8/4.8] overflow-hidden rounded-3xl border border-line bg-surface transition-colors hover:border-accent/50">
                 <Image
-                  src="/about me portrait.png"
+                  src="/about-portrait.webp"
                   alt="Illustrated portrait of Julian Paul Alzate"
                   fill
                   sizes="(max-width: 768px) 340px, 440px"

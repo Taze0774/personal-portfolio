@@ -1,26 +1,14 @@
 import { ArrowUp, Download, Mail } from "lucide-react";
-import {
-  FacebookIcon,
-  GitHubIcon,
-  InstagramIcon,
-  LinkedInIcon,
-} from "@/components/BrandIcons";
 import Reveal from "@/components/Reveal";
+import SocialLinks from "@/components/SocialLinks";
 import { site } from "@/data/site";
-
-const socials = [
-  { label: "Instagram", href: site.socials.instagram, Icon: InstagramIcon },
-  { label: "Facebook", href: site.socials.facebook, Icon: FacebookIcon },
-  { label: "GitHub", href: site.socials.github, Icon: GitHubIcon },
-  { label: "LinkedIn", href: site.socials.linkedin, Icon: LinkedInIcon },
-];
 
 export default function Contact() {
   return (
     <section id="contact" className="border-t border-line py-20 md:py-28">
       <div className="page-container max-w-3xl text-center">
         <Reveal>
-          <p className="flex items-center justify-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-accent">
+          <p className="flex items-center justify-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-accent-text">
             <span aria-hidden="true" className="h-px w-8 bg-accent/60" />
             Contact
           </p>
@@ -79,23 +67,8 @@ export default function Contact() {
           )}
         </Reveal>
 
-        <Reveal
-          delay={200}
-          className="mt-8 flex items-center justify-center gap-3"
-        >
-          {socials.map(({ label, href, Icon }) => (
-            <a
-              key={label}
-              aria-label={label}
-              title={label}
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-              className="flex size-[54px] items-center justify-center rounded-md border border-line bg-surface text-muted transition-all duration-200 motion-safe:hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent hover:shadow-[0_0_20px_rgba(225,29,72,0.25)]"
-            >
-              <Icon className="size-5" />
-            </a>
-          ))}
+        <Reveal delay={200} className="mt-8">
+          <SocialLinks />
         </Reveal>
 
         <Reveal

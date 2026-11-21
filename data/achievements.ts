@@ -10,12 +10,12 @@ export const achievements: Achievement[] = [
     title: "Tagisan ng Talino CodeFest",
     issuer: "STI College Fairview",
     award: "Local Level Champion",
-    image: "/codefest_certificate_local.png",
+    image: "/codefest-local.webp",
   },
   {
     title: "Tagisan ng Talino CodeFest",
     issuer: "STI College",
     award: "Cluster Level 2nd Runner-Up",
-    image: "/codefest_certificate_cluster.png",
+    image: "/codefest-cluster.webp",
   },
 ];

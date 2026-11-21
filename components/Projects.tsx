@@ -75,7 +75,7 @@ export default function Projects() {
     <section id="projects" className="border-t border-line py-20 md:py-28">
       <div className="page-container max-w-6xl">
         <Reveal className="mb-14 md:mb-16">
-          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-accent">
+          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-accent-text">
             <span aria-hidden="true" className="h-px w-8 bg-accent/60" />
             Projects
           </p>
@@ -176,7 +176,7 @@ export default function Projects() {
               </div>
 
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-text">
                   {selected.category}
                 </p>
                 <h3
@@ -202,18 +202,15 @@ export default function Projects() {
                   return (
                     <li key={tech}>
                       <span
-                        tabIndex={0}
-                        aria-label={tech}
                         title={tech}
-                        className="group/tech flex h-10 w-fit items-center justify-center gap-2 overflow-hidden rounded-full border border-line bg-canvas px-3 transition-all duration-200 hover:border-accent/40 sm:min-w-10 sm:gap-0 sm:px-0 sm:hover:gap-2 sm:hover:px-3 sm:focus-visible:gap-2 sm:focus-visible:px-3 motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none"
+                        className="group/tech flex h-10 w-fit items-center justify-center gap-2 overflow-hidden rounded-full border border-line bg-canvas px-3 transition-all duration-200 hover:border-accent/40 sm:min-w-10 sm:gap-0 sm:px-0 sm:hover:gap-2 sm:hover:px-3 motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none"
                       >
                         <Icon
                           aria-hidden="true"
                           className="size-4 shrink-0 text-accent"
                         />
                         <span
-                          aria-hidden="true"
-                          className="max-w-32 overflow-hidden whitespace-nowrap text-xs font-medium text-fg opacity-100 transition-[max-width,opacity] duration-300 ease-out sm:max-w-0 sm:opacity-0 sm:group-hover/tech:max-w-32 sm:group-hover/tech:opacity-100 sm:group-focus-visible/tech:max-w-32 sm:group-focus-visible/tech:opacity-100"
+                          className="max-w-32 overflow-hidden whitespace-nowrap text-xs font-medium text-fg opacity-100 transition-[max-width,opacity] duration-300 ease-out sm:max-w-0 sm:opacity-0 sm:group-hover/tech:max-w-32 sm:group-hover/tech:opacity-100"
                         >
                           {tech}
                         </span>

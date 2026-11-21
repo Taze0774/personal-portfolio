@@ -5,6 +5,7 @@
   --color-surface: #12161C;
   --color-line: #232A33;
   --color-accent: #E11D48;
+  --color-accent-text: #F43F5E;
   --color-fg: #F5F7FA;
   --color-muted: #9AA4B2;
   --animate-aura-a: aura-drift-a 22s ease-in-out infinite;
@@ -18,7 +19,6 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     background-color: var(--color-canvas);
     color: var(--color-fg);
@@ -56,7 +56,13 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   ::selection {

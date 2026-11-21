@@ -35,6 +35,8 @@ export default function Intro() {
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const main = document.getElementById("main-content");
+    main?.setAttribute("inert", "");
 
     const prepareCanvas = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -91,6 +93,7 @@ export default function Intro() {
         // sessionStorage unavailable; intro will replay next load.
       }
       document.body.style.overflow = previousOverflow;
+      main?.removeAttribute("inert");
     };
 
     const dissolve = (clientX: number, clientY: number) => {
@@ -108,8 +111,9 @@ export default function Intro() {
       buffer.height = canvas.height;
       buffer.getContext("2d")?.drawImage(canvas, 0, 0);
 
-      const cols = Math.ceil(width / BLOCK_SIZE);
-      const rows = Math.ceil(height / BLOCK_SIZE);
+      const block = width > 1600 ? 56 : width > 1024 ? 48 : BLOCK_SIZE;
+      const cols = Math.ceil(width / block);
+      const rows = Math.ceil(height / block);
       const maxDistance =
         Math.hypot(
           Math.max(clientX, width - clientX),
@@ -127,21 +131,21 @@ export default function Intro() {
 
         for (let row = 0; row < rows; row += 1) {
           for (let col = 0; col < cols; col += 1) {
-            const x = col * BLOCK_SIZE;
-            const y = row * BLOCK_SIZE;
-            const x2 = x + BLOCK_SIZE;
-            const y2 = y + BLOCK_SIZE;
+            const x = col * block;
+            const y = row * block;
+            const x2 = x + block;
+            const y2 = y + block;
 
             const shards = [
               {
                 points: [x, y, x2, y, x, y2] as const,
-                cx: x + BLOCK_SIZE / 3,
-                cy: y + BLOCK_SIZE / 3,
+                cx: x + block / 3,
+                cy: y + block / 3,
               },
               {
                 points: [x2, y2, x2, y, x, y2] as const,
-                cx: x + (BLOCK_SIZE * 2) / 3,
-                cy: y + (BLOCK_SIZE * 2) / 3,
+                cx: x + (block * 2) / 3,
+                cy: y + (block * 2) / 3,
               },
             ];
 
@@ -178,12 +182,12 @@ export default function Intro() {
                 buffer,
                 x * dpr,
                 y * dpr,
-                BLOCK_SIZE * dpr,
-                BLOCK_SIZE * dpr,
+                block * dpr,
+                block * dpr,
                 x,
                 y,
-                BLOCK_SIZE,
-                BLOCK_SIZE
+                block,
+                block
               );
 
               // Crimson glow that peaks as the wavefront passes.
@@ -250,6 +254,7 @@ export default function Intro() {
         cancelAnimationFrame(rafRef.current);
       }
       document.body.style.overflow = previousOverflow;
+      main?.removeAttribute("inert");
     };
   }, []);
 
