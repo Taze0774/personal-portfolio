@@ -24,7 +24,7 @@ export default function SocialLinks({ className }: { className?: string }) {
           href={href}
           target="_blank"
           rel="noreferrer"
-          className="flex size-[54px] items-center justify-center rounded-md border border-line bg-surface text-muted transition-all duration-200 motion-safe:hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent hover:shadow-[0_0_20px_rgba(225,29,72,0.25)]"
+          className="flex size-[54px] items-center justify-center rounded-none border border-line bg-surface text-muted transition-all duration-200 motion-safe:hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent hover:shadow-[0_0_20px_rgba(16,185,129,0.25)]"
         >
           <Icon className="size-5" />
         </a>

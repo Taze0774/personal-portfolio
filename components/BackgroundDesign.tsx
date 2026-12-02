@@ -136,8 +136,8 @@ function TriangleShape({
       {variant === "gradient" && (
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#E11D48" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#E11D48" stopOpacity="0" />
+            <stop offset="0%" stopColor="#10B981" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#10B981" stopOpacity="0" />
           </linearGradient>
         </defs>
       )}
@@ -149,17 +149,17 @@ function TriangleShape({
             : variant === "gradient"
               ? `url(#${id})`
               : variant === "solid"
-                ? "#7F1D1D"
-                : "#E11D48"
+                ? "#065F46"
+                : "#10B981"
         }
         fillOpacity={
           variant === "outline"
             ? 0
             : variant === "glow"
-              ? 0.16
+              ? 0.12
               : variant === "solid"
-                ? 0.7
-                : 0.07
+                ? 0.22
+                : 0.05
         }
         stroke={variant === "outline" ? "#3A424E" : "none"}
         strokeWidth={variant === "outline" ? 1.2 : 0}
@@ -289,11 +289,11 @@ export default function BackgroundDesign() {
     >
       {/* Wavy crimson aura */}
       <div ref={auraRef} className="absolute inset-0 will-change-transform">
-        <div className="absolute -left-1/4 top-[6%] size-[42rem] rounded-full bg-[radial-gradient(circle,rgba(225,29,72,0.16),transparent_70%)] blur-2xl md:blur-3xl motion-safe:md:animate-aura-a" />
-        <div className="absolute -right-1/4 top-[24%] size-[38rem] rounded-full bg-[radial-gradient(circle,rgba(225,29,72,0.13),transparent_70%)] blur-2xl md:blur-3xl motion-safe:md:animate-aura-b" />
-        <div className="absolute -left-1/3 top-[48%] size-[40rem] rounded-full bg-[radial-gradient(circle,rgba(225,29,72,0.14),transparent_70%)] blur-2xl md:blur-3xl motion-safe:md:animate-aura-b" />
-        <div className="absolute -right-1/3 top-[72%] size-[44rem] rounded-full bg-[radial-gradient(circle,rgba(225,29,72,0.15),transparent_70%)] blur-2xl md:blur-3xl motion-safe:md:animate-aura-a" />
-        <div className="absolute left-1/4 top-[90%] size-[36rem] rounded-full bg-[radial-gradient(circle,rgba(225,29,72,0.12),transparent_70%)] blur-2xl md:blur-3xl motion-safe:md:animate-aura-a" />
+        <div className="absolute -left-1/4 top-[6%] size-[42rem] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.16),transparent_70%)] blur-2xl md:blur-3xl motion-safe:md:animate-aura-a" />
+        <div className="absolute -right-1/4 top-[24%] size-[38rem] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.13),transparent_70%)] blur-2xl md:blur-3xl motion-safe:md:animate-aura-b" />
+        <div className="absolute -left-1/3 top-[48%] size-[40rem] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.14),transparent_70%)] blur-2xl md:blur-3xl motion-safe:md:animate-aura-b" />
+        <div className="absolute -right-1/3 top-[72%] size-[44rem] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.15),transparent_70%)] blur-2xl md:blur-3xl motion-safe:md:animate-aura-a" />
+        <div className="absolute left-1/4 top-[90%] size-[36rem] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.12),transparent_70%)] blur-2xl md:blur-3xl motion-safe:md:animate-aura-a" />
       </div>
 
       {/* Depth-sorted triangles */}

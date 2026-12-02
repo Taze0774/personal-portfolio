@@ -8,7 +8,7 @@ const EXIT_DURATION = 960;
 const BLOCK_SIZE = 36;
 const WAVE_DELAY = 480;
 const FADE_DURATION = 450;
-const DISSOLVE_COLOR = "#E11D48";
+const DISSOLVE_COLOR = "#10B981";
 
 export default function Intro() {
   const [exiting, setExiting] = useState(false);

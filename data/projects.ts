@@ -19,7 +19,7 @@ export const projects: Project[] = [
     description:
       "An online appointment system developed for AMG Dental Clinic – Commonwealth Branch, designed to streamline appointment scheduling and clinic management.",
     technologies: ["Django", "PostgreSQL", "Supabase", "JavaScript"],
-    image: "/project-capstone.webp",
+    image: "/project-capstone.png",
     links: {
       live: "https://amg-appt-sys.onrender.com/",
       github: "https://github.com/AMG-Capstone-Team/IT-Capstone-2",
@@ -32,7 +32,7 @@ export const projects: Project[] = [
     description:
       "A contextual workspace to organize your spaces for school, work, and projects, and track what matters.",
     technologies: ["Next.js", "Supabase", "Tailwind CSS"],
-    image: "/project-ideal.webp",
+    image: "/project-ideal.png",
     links: {
       live: "https://ideal-sage.vercel.app/",
       github: "https://github.com/Taze0774/IDEAL",
@@ -42,8 +42,10 @@ export const projects: Project[] = [
     slug: "portfolio",
     title: "Julian Paul Alzate – Portfolio",
     category: "Personal Website",
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "react-icons"],
-    image: "/project-portfolio.webp",
+    description:
+      "Personal developer portfolio featuring a terminal-inspired HUD, flowing ASCII background, and responsive project showcase.",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Motion"],
+    image: "/project-portfolio.png",
     links: {
       live: null,
       github: "https://github.com/Taze0774/Personal-Portfolio",

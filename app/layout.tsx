@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow, Oswald } from "next/font/google";
+import { Barlow, JetBrains_Mono, Oswald } from "next/font/google";
 import Intro from "@/components/Intro";
 import "./globals.css";
 
@@ -14,6 +14,13 @@ const oswald = Oswald({
   subsets: ["latin"],
   variable: "--font-display",
   weight: ["500", "600", "700"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -82,10 +89,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${barlow.variable} ${oswald.variable}`}
+      className={`${barlow.variable} ${oswald.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-dvh bg-canvas text-fg font-sans antialiased">
+      <body className="min-h-dvh bg-canvas pb-11 text-fg font-sans antialiased">
         <script
           dangerouslySetInnerHTML={{
             __html:
@@ -99,7 +106,7 @@ export default function RootLayout({
         <main id="main-content" tabIndex={-1}>
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[110] focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[110] focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-canvas"
           >
             Skip to content
           </a>

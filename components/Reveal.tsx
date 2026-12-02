@@ -9,14 +9,15 @@ type RevealProps = {
   className?: string;
   delay?: number;
   variant?: RevealVariant;
+  once?: boolean;
 };
 
 const HIDDEN_STATES: Record<RevealVariant, string> = {
-  up: "motion-safe:translate-y-4 motion-safe:opacity-0",
-  left: "motion-safe:-translate-x-5 motion-safe:opacity-0",
-  right: "motion-safe:translate-x-5 motion-safe:opacity-0",
+  up: "motion-safe:translate-y-10 motion-safe:opacity-0",
+  left: "motion-safe:-translate-x-10 motion-safe:opacity-0",
+  right: "motion-safe:translate-x-10 motion-safe:opacity-0",
   scale:
-    "motion-safe:translate-y-3 motion-safe:scale-[0.98] motion-safe:opacity-0",
+    "motion-safe:translate-y-6 motion-safe:scale-[0.92] motion-safe:opacity-0",
 };
 
 export default function Reveal({
@@ -24,6 +25,7 @@ export default function Reveal({
   className,
   delay = 0,
   variant = "up",
+  once = true,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
@@ -36,22 +38,24 @@ export default function Reveal({
       ([entry]) => {
         if (entry.isIntersecting) {
           setShown(true);
-          observer.disconnect();
+          if (once) observer.disconnect();
+        } else if (!once) {
+          setShown(false);
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.14 }
     );
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, []);
+  }, [once]);
 
   return (
     <div
       ref={ref}
       data-reveal
       style={{ transitionDelay: shown ? `${delay}ms` : undefined }}
-      className={`transition-all duration-700 ease-out motion-reduce:transition-none ${
+      className={`transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
         shown
           ? "translate-x-0 translate-y-0 scale-100 opacity-100"
           : HIDDEN_STATES[variant]

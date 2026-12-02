@@ -52,7 +52,7 @@ export default function SectionNav() {
               aria-label={item.label}
               className={`group flex h-11 w-fit min-w-11 shrink-0 items-center justify-center gap-0 overflow-hidden transition-all duration-200 motion-safe:hover:-translate-y-0.5 hover:gap-2 hover:px-3 focus-visible:gap-2 focus-visible:px-3 motion-safe:hover:scale-105 sm:h-10 sm:min-w-10 ${
                 isActive
-                  ? "gap-2 rounded-none bg-accent/15 px-3 text-accent-text shadow-[0_0_16px_rgba(225,29,72,0.2)]"
+                  ? "gap-2 rounded-none bg-accent/15 px-3 text-accent-text shadow-[0_0_16px_rgba(16,185,129,0.2)]"
                   : "rounded-none text-muted hover:bg-white hover:text-canvas"
               }`}
             >
