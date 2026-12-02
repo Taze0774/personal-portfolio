@@ -38,7 +38,7 @@ export default function SectionNav() {
   return (
     <nav
       aria-label="Section Navigation"
-      className="sticky top-0 z-50 border-y border-line bg-canvas/90 backdrop-blur"
+      className="sticky top-11 z-40 border-y border-line bg-canvas/90 backdrop-blur"
     >
       <div className="page-container flex items-center gap-2 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:justify-center sm:gap-4">
         {navItems.map((item) => {

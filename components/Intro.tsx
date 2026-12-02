@@ -9,6 +9,8 @@ const BLOCK_SIZE = 36;
 const WAVE_DELAY = 480;
 const FADE_DURATION = 450;
 const DISSOLVE_COLOR = "#10B981";
+const DECODE_DURATION = 900;
+const DECODE_GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+/<>_";
 
 export default function Intro() {
   const [exiting, setExiting] = useState(false);
@@ -55,7 +57,7 @@ export default function Intro() {
       return { ctx, dpr, width, height };
     };
 
-    const drawStill = () => {
+    const drawTitleFrame = (lockedCount?: number) => {
       const sized = prepareCanvas();
       if (!sized) return;
 
@@ -67,23 +69,51 @@ export default function Intro() {
       const title = titleRef.current;
       if (!title) return;
 
+      const finalText = title.dataset.text ?? title.textContent ?? "";
       const rect = title.getBoundingClientRect();
       const style = getComputedStyle(title);
 
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillStyle = "#F5F7FA";
       ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
       (
         ctx as CanvasRenderingContext2D & { letterSpacing?: string }
       ).letterSpacing = style.letterSpacing;
 
-      ctx.fillText(
-        title.dataset.text ?? title.textContent ?? "",
-        rect.left + rect.width / 2,
-        rect.top + rect.height / 2
-      );
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      if (lockedCount === undefined || lockedCount >= finalText.length) {
+        ctx.fillStyle = "#F5F7FA";
+        ctx.fillText(finalText, centerX, centerY);
+        return;
+      }
+
+      const totalWidth = ctx.measureText(finalText).width;
+      const startX = centerX - totalWidth / 2;
+
+      for (let i = 0; i < finalText.length; i += 1) {
+        const ch = finalText[i];
+        if (ch === " ") continue;
+
+        const prefixWidth = ctx.measureText(finalText.slice(0, i)).width;
+        const charWidth = ctx.measureText(ch).width;
+        const charX = startX + prefixWidth + charWidth / 2;
+
+        if (i < lockedCount) {
+          ctx.fillStyle = "#F5F7FA";
+          ctx.fillText(ch, charX, centerY);
+        } else {
+          const glyph =
+            DECODE_GLYPHS[Math.floor(Math.random() * DECODE_GLYPHS.length)];
+          ctx.fillStyle =
+            i < lockedCount + 2 ? "#34D399" : "rgba(154, 164, 178, 0.55)";
+          ctx.fillText(glyph, charX, centerY);
+        }
+      }
     };
+
+    const drawStill = () => drawTitleFrame();
 
     const finish = () => {
       root.dataset.intro = "seen";
@@ -218,6 +248,10 @@ export default function Intro() {
     const enter = (originX: number, originY: number) => {
       if (exitingRef.current) return;
       exitingRef.current = true;
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
       setExiting(true);
       dissolve(originX, originY);
 
@@ -233,19 +267,60 @@ export default function Intro() {
       }
     };
 
+    const onWheel = (event: WheelEvent) => {
+      if (event.deltaY > 8) {
+        enter(window.innerWidth / 2, window.innerHeight / 2);
+      }
+    };
+
+    const onTouchMove = () => {
+      enter(window.innerWidth / 2, window.innerHeight / 2);
+    };
+
     const onResize = () => {
       if (!exitingRef.current) drawStill();
     };
 
+    const runDecode = () => {
+      const textLen = (titleRef.current?.dataset.text ?? site.name).length;
+      const start = performance.now();
+      let lastTick = 0;
+
+      const step = (now: number) => {
+        if (exitingRef.current) return;
+        const progress = Math.min((now - start) / DECODE_DURATION, 1);
+        const lockedCount = Math.floor(progress * textLen);
+
+        if (now - lastTick >= 40 || progress >= 1) {
+          lastTick = now;
+          drawTitleFrame(lockedCount);
+        }
+
+        if (progress < 1) {
+          rafRef.current = requestAnimationFrame(step);
+        } else {
+          rafRef.current = null;
+          drawStill();
+        }
+      };
+
+      drawTitleFrame(0);
+      rafRef.current = requestAnimationFrame(step);
+    };
+
     document.addEventListener("keydown", onKeyDown);
+    window.addEventListener("wheel", onWheel, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
     window.addEventListener("resize", onResize);
-    drawStill();
+    drawTitleFrame(0);
     document.fonts.ready.then(() => {
-      if (!exitingRef.current) drawStill();
+      if (!exitingRef.current) runDecode();
     });
 
     return () => {
       document.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("resize", onResize);
       if (timerRef.current !== null) {
         window.clearTimeout(timerRef.current);
@@ -265,6 +340,7 @@ export default function Intro() {
       id="intro"
       role="button"
       tabIndex={0}
+      data-cursor="default"
       aria-label="Enter portfolio"
       onClick={(event) => enterRef.current(event.clientX, event.clientY)}
       style={exiting ? { backgroundColor: "transparent" } : undefined}
@@ -279,6 +355,27 @@ export default function Intro() {
       />
       <div className="intro-scanlines" aria-hidden="true" />
 
+      {/* Subtle HUD corner reticles & boot telemetry */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none fixed inset-4 transition-opacity duration-200 sm:inset-6 ${
+          exiting ? "opacity-0" : "opacity-100"
+        }`}
+      >
+        <span className="absolute left-0 top-0 size-4 border-l border-t border-emerald-400/30" />
+        <span className="absolute right-0 top-0 size-4 border-r border-t border-emerald-400/30" />
+        <span className="absolute bottom-0 left-0 size-4 border-b border-l border-emerald-400/30" />
+        <span className="absolute bottom-0 right-0 size-4 border-b border-r border-emerald-400/30" />
+
+        <div className="flex items-center justify-between px-3 pt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted/80">
+          <span>SYS.BOOT // PORTFOLIO_OS</span>
+          <span className="inline-flex items-center gap-1.5 text-accent-text/80">
+            <span className="size-1.5 bg-accent shadow-[0_0_8px_rgba(16,185,129,0.85)]" />
+            READY
+          </span>
+        </div>
+      </div>
+
       <div className="intro-stage relative flex min-h-full flex-col items-center justify-center px-6 text-center">
         <h1
           ref={titleRef}
@@ -288,15 +385,17 @@ export default function Intro() {
           {title}
         </h1>
 
-        <p className="mt-6 flex max-w-[calc(100vw-3rem)] flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center text-[0.625rem] font-medium uppercase leading-relaxed tracking-[0.2em] text-muted sm:text-xs sm:tracking-[0.3em]">
+        <p className="mt-6 flex max-w-[calc(100vw-3rem)] flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center font-mono text-[0.65rem] font-medium uppercase leading-relaxed tracking-[0.2em] text-muted sm:text-xs sm:tracking-[0.26em]">
           <span aria-hidden="true" className="size-1.5 bg-accent" />
           {site.role}
         </p>
       </div>
 
-      <p className="intro-hint pointer-events-none absolute inset-x-0 bottom-14 text-center text-[0.625rem] font-semibold uppercase tracking-[0.3em] text-muted">
-        Click to enter
-      </p>
+      <div className="intro-hint pointer-events-none absolute inset-x-0 bottom-12 flex justify-center">
+        <span className="border border-accent/35 bg-surface/70 px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-accent-text/90 shadow-[0_0_16px_rgba(16,185,129,0.12)] backdrop-blur-sm">
+          Click, scroll, or press Enter
+        </span>
+      </div>
     </div>
   );
 }

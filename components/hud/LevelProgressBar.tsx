@@ -157,7 +157,7 @@ export default function LevelProgressBar() {
   return (
     <aside
       aria-label="Level progression"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line/80 bg-canvas/85 backdrop-blur-md"
+      className="fixed inset-x-0 top-0 z-50 border-b border-line/80 bg-canvas/85 backdrop-blur-md"
     >
       <div className="page-container flex h-11 items-center gap-3 sm:gap-5">
         <div
@@ -225,7 +225,7 @@ export default function LevelProgressBar() {
                     />
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap border border-line bg-canvas/95 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-fg opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+                      className="pointer-events-none absolute top-7 left-1/2 -translate-x-1/2 whitespace-nowrap border border-line bg-canvas/95 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-fg opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
                     >
                       {level.code} {level.label}
                     </span>

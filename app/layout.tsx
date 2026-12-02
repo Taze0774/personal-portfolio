@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow, JetBrains_Mono, Oswald } from "next/font/google";
 import Intro from "@/components/Intro";
+import HudCursor from "@/components/hud/HudCursor";
 import "./globals.css";
 
 const barlow = Barlow({
@@ -69,8 +70,8 @@ export const metadata: Metadata = {
     images: ["/og.jpg"],
   },
   icons: {
-    icon: [{ url: "/favicon-32.png", type: "image/png", sizes: "32x32" }],
-    shortcut: "/favicon-32.png",
+    icon: [{ url: "/favicon-32%20(2).png", type: "image/png" }],
+    shortcut: "/favicon-32%20(2).png",
     apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
   },
 };
@@ -92,7 +93,7 @@ export default function RootLayout({
       className={`${barlow.variable} ${oswald.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-dvh bg-canvas pb-11 text-fg font-sans antialiased">
+      <body className="min-h-dvh bg-canvas pt-11 text-fg font-sans antialiased">
         <script
           dangerouslySetInnerHTML={{
             __html:
@@ -103,6 +104,7 @@ export default function RootLayout({
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         <Intro />
+        <HudCursor />
         <main id="main-content" tabIndex={-1}>
           <a
             href="#main-content"

@@ -3,7 +3,7 @@ export const site = {
   role: "Fourth-Year BS Information Technology Student",
   bio: "An aspiring software developer and IT student passionate about building practical digital solutions.",
   email: "alzate.julianpaul.sitoy@gmail.com",
-  resume: "/Resume.pdf",
+  resume: "/Resume v2.pdf",
   socials: {
     facebook: "https://www.facebook.com/alzate.jp.75/",
     instagram: "https://www.instagram.com/whosthere.taze/",

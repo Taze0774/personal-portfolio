@@ -58,11 +58,26 @@
   }
 
   section[id] {
-    scroll-margin-top: 4.5rem;
+    scroll-margin-top: 7rem;
   }
 
   html[data-intro="seen"] #intro {
     display: none;
+  }
+
+  @media (pointer: fine) and (hover: hover) and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    html.hud-cursor-active:not(.hud-cursor-text),
+    html.hud-cursor-active:not(.hud-cursor-text) * {
+      cursor: none !important;
+    }
+
+    html.hud-cursor-active input,
+    html.hud-cursor-active textarea,
+    html.hud-cursor-active select,
+    html.hud-cursor-active [contenteditable="true"],
+    html.hud-cursor-active [contenteditable=""] {
+      cursor: text !important;
+    }
   }
 }
 
@@ -92,25 +107,6 @@
     position: relative;
     display: inline-block;
     color: transparent;
-  }
-
-  .intro-title::before,
-  .intro-title::after {
-    content: attr(data-text);
-    position: absolute;
-    inset: 0;
-    clip-path: inset(0 0 100% 0);
-    pointer-events: none;
-  }
-
-  .intro-title::before {
-    color: var(--color-accent);
-    animation: intro-glitch-red 5.2s linear infinite;
-  }
-
-  .intro-title::after {
-    color: var(--color-muted);
-    animation: intro-glitch-ghost 4.6s linear infinite;
   }
 
   .intro-scanlines {
@@ -157,60 +153,6 @@
   }
 }
 
-@keyframes intro-glitch-red {
-  0%,
-  86%,
-  100% {
-    clip-path: inset(0 0 100% 0);
-    transform: translate(0, 0);
-  }
-  87% {
-    clip-path: inset(4% 0 76% 0);
-    transform: translate(-4px, -2px);
-  }
-  88% {
-    clip-path: inset(38% 0 44% 0);
-    transform: translate(4px, 1px);
-  }
-  89% {
-    clip-path: inset(66% 0 18% 0);
-    transform: translate(-3px, 2px);
-  }
-  90% {
-    clip-path: inset(18% 0 64% 0);
-    transform: translate(3px, -1px);
-  }
-  91% {
-    clip-path: inset(52% 0 30% 0);
-    transform: translate(-2px, 1px);
-  }
-}
-
-@keyframes intro-glitch-ghost {
-  0%,
-  84%,
-  100% {
-    clip-path: inset(0 0 100% 0);
-    transform: translate(0, 0);
-  }
-  85% {
-    clip-path: inset(62% 0 24% 0);
-    transform: translate(3px, 2px);
-  }
-  86% {
-    clip-path: inset(12% 0 70% 0);
-    transform: translate(-5px, -1px);
-  }
-  87% {
-    clip-path: inset(46% 0 36% 0);
-    transform: translate(2px, 1px);
-  }
-  88% {
-    clip-path: inset(74% 0 8% 0);
-    transform: translate(-3px, 2px);
-  }
-}
-
 @keyframes intro-scan {
   0% {
     transform: translateY(-120%);
@@ -231,8 +173,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro-title::before,
-  .intro-title::after,
   .intro-scanlines::after,
   .intro-hint {
     animation: none;
